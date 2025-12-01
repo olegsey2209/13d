@@ -1,0 +1,83 @@
+﻿<Page x:Class="eff_wpf.Pages.ProfileFormPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:eff_wpf.Pages"
+       xmlns:validators="clr-namespace:eff_wpf.ValidationRules"
+      Background="{StaticResource PrimaryBackgroundColor}"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ProfileFormPage">
+
+    <Grid>
+        <StackPanel >
+            <StackPanel>
+                <TextBlock Text="Ссылка на аватар" Style="{StaticResource PrimaryTextStyle}"/>
+              
+                <TextBox x:Name="linkk" >
+                    <TextBox.Text>
+                        <Binding Path="AvatarUrl" UpdateSourceTrigger="PropertyChanged" Mode="TwoWay">
+                            <Binding.ValidationRules>
+                                <validators:RequiredValidationRule ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                <ItemsControl Style="{StaticResource ValidationErrorsStyle}"
+ItemsSource="{Binding ElementName=linkk, Path=(Validation.Errors)}"/>
+            </StackPanel>
+
+            <StackPanel >
+                <TextBlock Text="Телефон" Style="{StaticResource PrimaryTextStyle}"/>
+               
+                <TextBox x:Name="ppphone" >
+                    <TextBox.Text>
+                        <Binding Path="Phone" UpdateSourceTrigger="PropertyChanged" Mode="TwoWay">
+                            <Binding.ValidationRules>
+                                <validators:PhoneNumberRule ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                <ItemsControl Style="{StaticResource ValidationErrorsStyle}"
+ItemsSource="{Binding ElementName=ppphone, Path=(Validation.Errors)}"/>
+            </StackPanel>
+
+            <StackPanel >
+                <TextBlock Text="Дата рождения" Style="{StaticResource PrimaryTextStyle}"/>
+    
+                <DatePicker x:Name="datePicker">
+                    <DatePicker.SelectedDate>
+                        <Binding Path="Birthday" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:DateBirth ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </DatePicker.SelectedDate>
+                </DatePicker>
+            </StackPanel>
+
+            <StackPanel >
+                <TextBlock Text="О себе" Style="{StaticResource PrimaryTextStyle}"/>
+    
+                <TextBox x:Name="osebe" >
+                    <TextBox.Text>
+                        <Binding Path="Bio" UpdateSourceTrigger="PropertyChanged" Mode="TwoWay">
+                            <Binding.ValidationRules>
+                                <validators:RequiredValidationRule ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                <ItemsControl Style="{StaticResource ValidationErrorsStyle}"
+ItemsSource="{Binding ElementName=osebe, Path=(Validation.Errors)}"/>
+            </StackPanel>
+
+            <StackPanel >
+                <Button Click="save" Style="{StaticResource PrimaryButtonStyle}">Сохранить</Button>
+                <Button Click="back" Style="{StaticResource SecondaryButtonStyle}">Назад</Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>
